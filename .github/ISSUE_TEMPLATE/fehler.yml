@@ -1,0 +1,36 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie erwartet
+labels: [fehler]
+body:
+  - type: markdown
+    attributes:
+      value: "Bitte keine echten Kundendaten oder Seriennummern einfügen."
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du gemacht, was hast du erwartet, was kam stattdessen?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: "1. …\n2. …"
+  - type: input
+    id: macos
+    attributes:
+      label: macOS-Version
+      placeholder: "z. B. 15.2, Apple Silicon"
+    validations:
+      required: true
+  - type: input
+    id: geraet
+    attributes:
+      label: Prüfgerät und Firmware (falls beteiligt)
+      placeholder: "z. B. PROFITEST MTECH+, FW 01.16.00"
+  - type: textarea
+    id: meldung
+    attributes:
+      label: Fehlermeldung / Protokoll
+      render: text

@@ -1,0 +1,451 @@
+[
+ {
+  "id": "9F4A582A-C6E2-4D9F-B974-911D05B6D2F8",
+  "kind": "kunde",
+  "name": "Familie Muster",
+  "props": {
+   "adresse": "Musterweg 1",
+   "plz": "12345",
+   "ort": "Musterstadt",
+   "pruefgrund": "Neuanlage",
+   "netz": "TN-C-S",
+   "spannung": "230",
+   "frequenz": "50",
+   "pruefer": "Max Beispiel",
+   "datum": "02.12.2026",
+   "norm": "DIN VDE 0100-600",
+   "chk.besichtigung|Schutz gegen direktes Berühren": "i.O.",
+   "chk.besichtigung|Brandschottung": "i.O.",
+   "chk.besichtigung|Leiter (Strombelastbarkeit / Spannungsfall)": "i.O.",
+   "chk.besichtigung|Zugänglichkeit": "i.O.",
+   "chk.besichtigung|Zusätzlicher (örtlicher) Potentialausgleich": "i.O.",
+   "chk.besichtigung|Wärmeerzeugende Betriebsmittel": "i.O.",
+   "chk.besichtigung|Betriebsmittel": "i.O.",
+   "chk.besichtigung|Auswahl Betriebsmittel (äußere Einflüsse)": "i.O.",
+   "chk.besichtigung|Kennzeichnung Stromkreise": "i.O.",
+   "chk.besichtigung|Kennzeichnung Sicherungen": "i.O.",
+   "chk.besichtigung|Kennzeichnung Schalter": "i.O.",
+   "chk.besichtigung|Kennzeichnung Klemmen / Leiterverbindungen": "i.O.",
+   "chk.besichtigung|Kennzeichnung N- und PE-Leiter": "i.O.",
+   "chk.besichtigung|Schutz und Überwachungseinheiten": "i.O.",
+   "chk.besichtigung|Querschnitt der Schutz- / Erdungs- / PA-Leiter": "i.O.",
+   "chk.besichtigung|Sicherheitseinrichtungen": "i.O.",
+   "chk.besichtigung|Trenn- und Schalteinrichtungen": "i.O.",
+   "chk.besichtigung|Vollständige Dokumentation": "i.O.",
+   "chk.besichtigung|Schutzisolierung": "i.O.",
+   "chk.besichtigung|Schutztrennung": "i.O.",
+   "chk.besichtigung|Kleinspannung mit sicherer Trennung": "i.O.",
+   "chk.besichtigung|Gebäudesystemtechnik - Anordnung Buskomponente": "entfällt",
+   "chk.besichtigung|Gebäudesystemtechnik - Leitungsverlegung": "entfällt",
+   "chk.besichtigung|Gebäudesystemtechnik - Leitungslängen": "entfällt",
+   "chk.besichtigung|Gebäudesystemtechnik - Zielbezeichnung": "entfällt",
+   "chk.erprobung|Funktionsprüfung der elektrischen Anlage": "i.O.",
+   "chk.erprobung|Rechtsdrehfeld der Steckdosen": "i.O.",
+   "chk.erprobung|Spannungsfestigkeit": "i.O.",
+   "chk.erprobung|Spannungspolarität": "i.O.",
+   "chk.erprobung|Drehrichtung der Motoren": "entfällt",
+   "chk.erprobung|Funktionsprüfung der Gebäudesystemtechnik": "entfällt",
+   "chk.erprobung|Funktion RCD Schutzschalter": "i.O.",
+   "chk.erprobung|Zähleranlauf": "i.O.",
+   "chk.protokollierung|Schaltungsunterlagen übergeben": "ja",
+   "chk.protokollierung|EIB-Lastenheft und Dokumentation übergeben": "nein",
+   "chk.protokollierung|Prüfergebnis mängelfrei": "nein",
+   "chk.protokollierung|Prüfplakette im Stromkreisverteiler eingeklebt": "ja",
+   "chk.protokollierung|Anlage entspricht den anerkannten Regeln der Elektrotechnik": "ja",
+   "protokollnr": "2026-001",
+   "anlage": "Wohngebäude, Neuinstallation",
+   "naechste": "12/2030",
+   "zyklus": "48",
+   "protokollort": "Musterstadt",
+   "messgeraet": "Installationstester (EN 61557)",
+   "auftrag": "A-4711",
+   "bemerkung": "Stromkreis 13: Zs zu hoch, Mangel beheben",
+   "instandsetzung": "15.12.2026"
+  },
+  "children": [
+   {
+    "id": "3EEE906C-76F4-4493-A7B1-F7BB7A4A092C",
+    "kind": "gebaeude",
+    "name": "Einfamilienhaus",
+    "props": {
+     "adresse": "Musterweg 1",
+     "plz": "12345",
+     "ort": "Musterstadt",
+     "spannung": "230/400"
+    },
+    "children": [
+     {
+      "id": "BB2C8727-A36F-48F6-9AF2-DA498406AE6E",
+      "kind": "verteiler",
+      "name": "UV EG",
+      "props": {
+       "ort": "Hauswirtschaftsraum"
+      },
+      "children": [
+       {
+        "id": "47C8B75B-BE46-4DC6-B94B-8232112FF8F5",
+        "kind": "stromkreis",
+        "name": "Zuleitung",
+        "props": {
+         "leitung": "NYM-J",
+         "adern": "5",
+         "querschnitt": "10",
+         "char": "gG",
+         "inenn": "35"
+        },
+        "children": [],
+        "records": []
+       },
+       {
+        "id": "A9EECDAC-9008-4357-8D49-06BB83497850",
+        "kind": "rcd",
+        "name": "F1 FI",
+        "props": {
+         "typ": "A",
+         "art": "RCD",
+         "idn": "30",
+         "inenn": "40",
+         "pole": "4",
+         "ia": "23",
+         "ta": "27",
+         "ul": "0,9",
+         "taste": "i.O."
+        },
+        "children": [
+         {
+          "id": "D83A3870-0210-465C-953C-C74667B1C283",
+          "kind": "stromkreis",
+          "name": "Küche Steckdosen",
+          "props": {
+           "nr": "1",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,26",
+           "riso": ">999",
+           "zs": "0,81",
+           "uln": "231"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "4B9C1A58-2044-4388-94E0-2935E41AAB10",
+          "kind": "stromkreis",
+          "name": "Küche Herd",
+          "props": {
+           "nr": "2",
+           "leitung": "NYM-J",
+           "adern": "5",
+           "querschnitt": "2,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,56",
+           "riso": ">999",
+           "zs": "0,75",
+           "uln": "233"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "68BF3C95-398F-49E9-A044-05ADA870E0BB",
+          "kind": "stromkreis",
+          "name": "Spülmaschine",
+          "props": {
+           "nr": "3",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,18",
+           "riso": ">999",
+           "zs": "0,36",
+           "uln": "232"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "BB69AD39-222B-4A75-9219-C7EA822D902E",
+          "kind": "stromkreis",
+          "name": "Waschmaschine",
+          "props": {
+           "nr": "4",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,27",
+           "riso": ">999",
+           "zs": "0,55",
+           "uln": "232"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "6CF14C1E-2941-4A43-8D03-83A2CB6DB8AE",
+          "kind": "stromkreis",
+          "name": "Trockner",
+          "props": {
+           "nr": "5",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,39",
+           "riso": ">999",
+           "zs": "0,82",
+           "uln": "232"
+          },
+          "children": [],
+          "records": []
+         }
+        ],
+        "records": []
+       },
+       {
+        "id": "3A45573B-A257-4DEB-90CE-1B8E722F76F8",
+        "kind": "rcd",
+        "name": "F2 FI",
+        "props": {
+         "typ": "A",
+         "art": "RCD",
+         "idn": "30",
+         "inenn": "40",
+         "pole": "4",
+         "ia": "23",
+         "ta": "26",
+         "ul": "0,9",
+         "taste": "i.O."
+        },
+        "children": [
+         {
+          "id": "F8CEB2B5-A94F-4814-8DF1-4D9FAB567156",
+          "kind": "stromkreis",
+          "name": "Bad Licht + Steckdosen",
+          "props": {
+           "nr": "6",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,22",
+           "riso": ">999",
+           "zs": "0,89",
+           "uln": "233"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "BDCE6F94-8E93-4913-92C7-F9435DD95A34",
+          "kind": "stromkreis",
+          "name": "Wohnen Licht",
+          "props": {
+           "nr": "7",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,33",
+           "riso": ">999",
+           "zs": "0,36",
+           "uln": "229"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "39580538-04C7-477D-AB92-B6BA58A94F53",
+          "kind": "stromkreis",
+          "name": "Wohnen Steckdosen",
+          "props": {
+           "nr": "8",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,22",
+           "riso": ">999",
+           "zs": "1,16",
+           "uln": "229"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "3C941681-86B6-47A0-AF63-F69C8E3D678D",
+          "kind": "stromkreis",
+          "name": "Schlafen",
+          "props": {
+           "nr": "9",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,29",
+           "riso": ">999",
+           "zs": "0,38",
+           "uln": "231"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "784D6B3B-51EE-46F0-A9D7-79E2129F058D",
+          "kind": "stromkreis",
+          "name": "Kinderzimmer",
+          "props": {
+           "nr": "10",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,36",
+           "riso": ">999",
+           "zs": "0,96",
+           "uln": "232"
+          },
+          "children": [],
+          "records": []
+         }
+        ],
+        "records": []
+       },
+       {
+        "id": "F002C24C-427C-42F0-9CF8-97993434B578",
+        "kind": "rcd",
+        "name": "F3 FI",
+        "props": {
+         "typ": "A",
+         "art": "RCD",
+         "idn": "30",
+         "inenn": "40",
+         "pole": "4",
+         "ia": "20",
+         "ta": "22",
+         "ul": "0,9",
+         "taste": "i.O."
+        },
+        "children": [
+         {
+          "id": "BE720940-8508-4556-B2BA-484F7AF3220F",
+          "kind": "stromkreis",
+          "name": "Flur / Treppe",
+          "props": {
+           "nr": "11",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,56",
+           "riso": ">999",
+           "zs": "0,69",
+           "uln": "233"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "90E4F3A5-49DF-4F5A-BC8E-D9619CB6F483",
+          "kind": "stromkreis",
+          "name": "Außensteckdose",
+          "props": {
+           "nr": "12",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,35",
+           "riso": ">999",
+           "zs": "1,15",
+           "uln": "231"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "B4AB43F9-7EF2-44F2-9493-1D4D535B87C4",
+          "kind": "stromkreis",
+          "name": "Garage",
+          "props": {
+           "nr": "13",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,19",
+           "riso": ">999",
+           "zs": "3,10",
+           "uln": "230",
+           "bemerkung": "Zs zu hoch, Klemmstelle prüfen"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "268A96DC-9F27-4A5A-96FB-E3BB4FDF79D6",
+          "kind": "stromkreis",
+          "name": "Heizung",
+          "props": {
+           "nr": "14",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,27",
+           "riso": ">999",
+           "zs": "0,92",
+           "uln": "231"
+          },
+          "children": [],
+          "records": []
+         },
+         {
+          "id": "95A372BC-DB46-4890-AAC3-B10585CC61FF",
+          "kind": "stromkreis",
+          "name": "Büro",
+          "props": {
+           "nr": "15",
+           "leitung": "NYM-J",
+           "adern": "3",
+           "querschnitt": "1,5",
+           "char": "B/L",
+           "inenn": "16",
+           "rlo": "0,34",
+           "riso": ">999",
+           "zs": "1,06",
+           "uln": "233"
+          },
+          "children": [],
+          "records": []
+         }
+        ],
+        "records": []
+       }
+      ],
+      "records": []
+     }
+    ],
+    "records": []
+   }
+  ],
+  "records": []
+ }
+]
