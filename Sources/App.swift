@@ -60,6 +60,7 @@ struct PruefprotokollApp: App {
         .windowToolbarStyle(.unified)
         Settings { SettingsView() }
         .commands {
+            ImportFromDevicesCommands()
             CommandGroup(replacing: .newItem) {
                 Button("Neuer Kunde") { ui.selection = store.add(.kunde, to: nil) }
                     .keyboardShortcut("n")
@@ -188,11 +189,22 @@ struct PruefprotokollApp: App {
 }
 
 @MainActor func exportPDF(_ customer: Node) {
+    // ETC-Protokoll nur mit installierter ETC-Berichtsvorlage; sonst klar ablehnen und das eigene Layout anbieten
+    var useETC = ETCReport.available
+    if !useETC {
+        let a = NSAlert()
+        a.messageText = "ETC-Protokoll nicht möglich"
+        a.informativeText = ETCLayout.missingMessage
+        a.addButton(withTitle: "Eigenes Layout verwenden")
+        a.addButton(withTitle: "Abbrechen")
+        guard a.runModal() == .alertFirstButtonReturn else { return }
+        useETC = false
+    }
     let panel = NSSavePanel()
     panel.allowedContentTypes = [.pdf]
     panel.nameFieldStringValue = "Prüfprotokoll \(customer.name).pdf"
     guard panel.runModal() == .OK, let url = panel.url else { return }
-    if ProtocolReport.writePDF(customer, to: url) {
+    if useETC ? ETCReport.writePDF(customer, to: url) : ProtocolReport.writePDF(customer, to: url) {
         NSWorkspace.shared.open(url)
     } else {
         showError("PDF konnte nicht erstellt werden.")

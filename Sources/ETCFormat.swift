@@ -33,7 +33,7 @@ enum ETCFormat {
     }
 
     static let idPrefix: [String: String] = [
-        // wie ETC 1.50 (Kennbuchstaben in den Sendedateien zum PROFITEST)
+        // Kennbuchstaben in den Sendedateien zum PROFITEST
         "CUSTOMER": "C", "BUILDING": "B", "DISTRIBUTIONCABINET": "D", "RCD": "R",
         "CIRCUIT": "E", "ELECTRICALEQUIPMENT": "Q", "MACHINE": "M", "PROPERTY": "L",
         "ROOM": "R", "DEVICE": "G",
@@ -244,7 +244,7 @@ enum ETCFormat {
 
     /// dbno: vorhandene Nummern bleiben erhalten, neue Objekte bekommen
     /// je Elementtyp die nächste freie Nummer (fortlaufend über die ganze Datei).
-    /// DATABASE-Element für die Übertragung (ohne Messwerte, wie ETC es zum Gerät sendet)
+    /// DATABASE-Element für die Übertragung (ohne Messwerte, so wie es zum Gerät gesendet wird)
     static func databaseElement(customers: [Node], attrs: [(String, String)], includeRecords: Bool) -> XMLElement {
         let db = XMLElement(name: "DATABASE")
         for (k, v) in attrs { db.addAttribute(XMLNode.attribute(withName: k, stringValue: v) as! XMLNode) }

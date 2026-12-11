@@ -35,7 +35,14 @@ Messwerte vom Prüfgerät holt, bewertet und daraus ein PDF-Protokoll erstellt.
 - **Bewertung** der Messwerte (Grenzwerte je Schutzorgan) mit Kennzeichnung von Mängeln
 - **Besichtigung, Erprobung, Protokollierung** als Checklisten
 - **PDF-Protokoll** mit eigenem Firmenlogo, Auftragnehmer, Messwerttabelle, Bemerkungen mit Bildern
-  ([Beispiel als PDF](docs/beispiel-protokoll.pdf))
+  ([Beispiel als PDF](docs/beispiel-protokoll.pdf)); mit installierter ETC-Software auch im Aufbau des
+  ETC-Protokolls (siehe [ETC-Protokoll und ETC-Messwerttabelle](#etc-protokoll-und-etc-messwerttabelle))
+- **Verteiler-Prüfung:** eigenes Protokoll je Verteiler mit Kopfdaten, Netzform, Prüfanlass, Auftraggeber,
+  Betreiber, Errichter, Messgeräten mit Kalibrierdatum, Prüfpunkten (Raum, Dokumentation, Verteilung, Kabel,
+  Erproben, Messungen am Verteiler) mit i.O./n.i.O./n.v., Temperaturen und Strombelastung, RCD-Werten,
+  automatischer Mängelliste (Einstufung H/M/W, Maßnahme), nächster Prüfung und Fotos (reinziehen, Fotos-Mediathek
+  oder direkt vom iPhone, je Prüfpunkt zuordenbar). PDF wahlweise im **modernen** oder **klassischen** Layout,
+  mit eigenem Briefkopf (Bilddatei); die Messwerte folgen als ETC-Messwerttabelle, falls ETC installiert ist
 - **Datenaustausch mit dem PROFITEST M** über USB (siehe unten)
 - **Import/Export** von Strukturdateien im `.etc`-Format und von Gerätedaten (XML)
 - **Verteiler aus Foto oder Schaltplan:** wahlweise offline mit der Texterkennung von macOS, mit einem lokalen
@@ -71,6 +78,18 @@ früheren Übertragung). Den Ordner einer bestehenden Windows-Installation kanns
 ```bash
 defaults write local.pruefprotokoll etc.transfer "/Pfad/zu/Transfer/Profitest_M"
 ```
+
+## ETC-Protokoll und ETC-Messwerttabelle
+
+Wer die Windows-Software des Herstellers (ETC, „Electric Testing Center“) installiert hat, kann das Protokoll im
+gewohnten ETC-Aufbau erzeugen; auch die Verteiler-Prüfung hängt dann die ETC-Messwerttabelle an. Das Layout dafür
+(Positionen, Schriften, Rahmen) liest die App **zur Laufzeit** aus der Berichtsvorlage der installierten ETC
+(`Protocol/Reports/de/report_Profitest_SII_*_de.rdlc`) und speichert es nur lokal zwischen
+(`~/Library/Application Support/Pruefprotokoll/etc-layout.json`). Es ist bewusst nicht Teil dieses Projekts.
+
+Den Ordner „Electric Testing Center“ (z. B. aus einer Windows-Installation, VM oder Kopie) trägst du unter
+**Einstellungen › ETC-Software** ein. Ohne gefundene Vorlage lehnt die App das ETC-Protokoll mit einem Hinweis ab
+und bietet das eigene Layout an; die Verteiler-Prüfung entsteht dann ohne ETC-Messwerttabelle.
 
 ## Installation
 
@@ -126,7 +145,9 @@ unter **Actions › Windows-Build** als Artifact. Bauen, Datenpfade und Gerätea
 **Prüfprotokoll** is a native macOS app (SwiftUI) for documenting electrical installation tests according to the
 German standard DIN VDE 0100-600. It manages the structure of an installation (customer › building › distribution
 board › RCD › circuit), takes measurements by hand or via USB from a **PROFITEST M** installation tester, evaluates
-them and produces a PDF test report. The manufacturer's own software for these testers is Windows-only, and there
+them and produces a PDF test report. It also has a per-board inspection report ("Verteiler-Prüfung") with a
+modern or classic layout. If the manufacturer's Windows software is installed, the app can read its report
+template at runtime to produce the report in that layout; the template itself is not part of this project. The manufacturer's own software for these testers is Windows-only, and there
 is practically nothing comparable for the Mac.
 
 Build with `./build.sh` (Command Line Tools only, macOS 14+). A Windows version (Electron) with the same features
