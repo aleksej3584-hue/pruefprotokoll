@@ -347,14 +347,20 @@ enum PlanOCR {
             guard let cand = o.topCandidates(1).first else { continue }
             let t = cand.string
             var parts: [(String, CGRect)] = []
+            func latin(_ s: String) -> String {
+                // Texterkennung liefert bei Aufdrucken manchmal kyrillische Doppelgänger („40А 30тА“)
+                let map: [Character: Character] = ["А": "A", "В": "B", "С": "C", "Е": "E", "Н": "H", "К": "K", "М": "M", "О": "O",
+                    "Р": "P", "Т": "T", "Х": "X", "З": "3", "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "т": "m"]
+                return String(s.map { map[$0] ?? $0 })
+            }
             var idx = t.startIndex
             while idx < t.endIndex {
                 guard let start = t[idx...].firstIndex(where: { !$0.isWhitespace }) else { break }
                 let end = t[start...].firstIndex(where: { $0.isWhitespace }) ?? t.endIndex
-                if let b = try? cand.boundingBox(for: start..<end)?.boundingBox { parts.append((String(t[start..<end]), b)) }
+                if let b = try? cand.boundingBox(for: start..<end)?.boundingBox { parts.append((latin(String(t[start..<end])), b)) }
                 idx = end
             }
-            if parts.isEmpty { parts = [(t, o.boundingBox)] }
+            if parts.isEmpty { parts = [(latin(t), o.boundingBox)] }
             // Teilzeilen: an Lücken größer als ~1,2 Zeichenhöhen trennen (in Pixeln verglichen)
             var line = n * 100
             var lastMax: CGFloat?
@@ -405,8 +411,15 @@ enum PlanOCR {
                     let inn = match(t, #"(?<![\d,.])(\d{2,3})\s*A(?![a-z])"#)?[1] ?? ""
                     let typ = match(t, #"(?:Typ|Type)\s*(AC|A|F|B\+?)\b"#)?[1] ?? ""
                     anchors.append((w, .rcd(idn: idn, inenn: inn, typ: typ.uppercased()))); anchorLines.insert(w.line)
-                } else if let m = match(t, #"(?:^|[\s\-])([BCDKZ])\s?(\d{1,3})(?:\s?A)?\b"#) {
-                    anchors.append((w, .ls(char: m[1].uppercased(), inenn: m[2]))); anchorLines.insert(w.line)
+                } else if lsHit != nil {
+                    // jedes Wort wie „B16“ ist ein eigenes Gerät (eine Textzeile kann mehrere LS überspannen)
+                    let single = words.filter { $0.line == w.line }.compactMap { x -> (Word, Anchor)? in
+                        guard let m = match(x.text, #"^-?([BCDKZ])(\d{1,3})A?$"#) else { return nil }
+                        return (x, .ls(char: m[1].uppercased(), inenn: m[2]))
+                    }
+                    if single.isEmpty, let m = lsHit { anchors.append((w, .ls(char: m[1].uppercased(), inenn: m[2]))) }
+                    else { anchors.append(contentsOf: single) }
+                    anchorLines.insert(w.line)
                 }
             }
             guard !anchors.isEmpty else { continue }
@@ -445,9 +458,12 @@ enum PlanOCR {
                         }
                     }
                     switch a {
-                    case let .rcd(idn, inn, typ):
+                    case let .rcd(idn, inn0, typ):
+                        // Nennstrom steht oft in einer eigenen Zeile über/unter „30mA“
+                        let inn = !inn0.isEmpty ? inn0 : (ex.lazy.compactMap { match($0.text, #"^(\d{2,3})\s?A$"#)?[1] }.first ?? "")
+                        let pole = match(w.text, #"\b([24])\s?p\b"#)?[1] ?? "4"
                         p.rcds.append(ProposedRCD(bezeichnung: label.joined(separator: " "), typ: typ.isEmpty ? "A" : typ,
-                                                  idn: idn, inenn: inn, art: "RCD", pole: "4", unsicher: true, box: w.box, seite: seite))
+                                                  idn: idn, inenn: inn, art: "RCD", pole: pole, unsicher: typ.isEmpty, box: w.box, seite: seite))
                         currentRCD = p.rcds.count - 1
                     case let .rcbo(ch, inn, idn, typ):
                         let name = label.joined(separator: " ")

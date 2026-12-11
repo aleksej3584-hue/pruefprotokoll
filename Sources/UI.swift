@@ -558,6 +558,7 @@ struct NodeDetail: View {
         if node.isContainer {
             t.append((3, "FI / LS / Zuleitung", "square.grid.3x3"))
             t.append((4, "Messwerte", "gauge.with.dots.needle.50percent"))
+            t.append((5, "Verteiler-Prüfung", "doc.text.magnifyingglass"))
         }
         t.append((0, "Angaben", "square.and.pencil"))
         if hasMeas { t.append((1, node.isContainer ? "Messwerte Zuleitung" : "Messwerte", "gauge.with.dots.needle.50percent")) }
@@ -585,6 +586,7 @@ struct NodeDetail: View {
                 case 0: details
                 case 3: StructureEditor(verteilerID: node.id)
                 case 4: MeasureTable(verteilerID: node.id)
+                case 5: VerteilerPruefungView(id: node.id)
                 case 2: VStack(spacing: 12) { ChecklistPane(id: node.id); RemarksPane(id: node.id) }.padding(.horizontal, -16)
                 default: if hasMeas { measurements } else { overview }
                 }
@@ -594,7 +596,7 @@ struct NodeDetail: View {
             .frame(maxWidth: .infinity)
         }
         .onExitCommand { ui.selection = store.ancestors(of: node.id).last?.id }
-        .onAppear { if node.isContainer && ui.tab != 4 { ui.tab = 3 } }
+        .onAppear { if node.isContainer && ui.tab != 4 && ui.tab != 5 { ui.tab = 3 } }
         .onChange(of: node.id) { _, _ in if node.isContainer { ui.tab = 3 } else if ui.tab > 2 { ui.tab = 0 } }
         .navigationTitle(node.name)
         .navigationSubtitle(path)

@@ -144,6 +144,8 @@ struct SettingsView: View {
     @AppStorage("an.messgeraet") var messgeraet = ""
     @AppStorage("an.ort") var ort = ""
     @AppStorage("an.logo") var logo = ""
+    @AppStorage("etc.programm") var etcProgramm = ""
+    @StateObject private var etc = ETCStatus()
 
     var body: some View {
         Form {
@@ -166,9 +168,33 @@ struct SettingsView: View {
                 TextField("Messgerät", text: $messgeraet)
                 TextField("Ort (Unterschrift)", text: $ort)
             }
+            Section("ETC-Software (für ETC-Protokoll und ETC-Messwerttabelle)") {
+                HStack {
+                    TextField("Ordner „Electric Testing Center“", text: $etcProgramm, prompt: Text("automatisch suchen"))
+                    Button("Wählen …") {
+                        let p = NSOpenPanel()
+                        p.canChooseDirectories = true; p.canChooseFiles = false
+                        if p.runModal() == .OK, let u = p.url { etcProgramm = u.path; etc.refresh() }
+                    }
+                }
+                .onSubmit { etc.refresh() }
+                Text(etc.text).font(.system(size: 11)).foregroundStyle(.secondary)
+                Button("Vorlage neu einlesen") { etc.refresh() }.controlSize(.small)
+            }
             PlanSettingsSection()
         }
         .formStyle(.grouped)
         .frame(width: 460)
+    }
+}
+
+/// Fundstatus der ETC-Berichtsvorlage für die Einstellungen
+final class ETCStatus: ObservableObject {
+    @Published var text = ""
+    init() { update(ETCLayout.load()) }
+    func refresh() { update(ETCLayout.load(reload: true)) }
+    private func update(_ t: ETCTemplate?) {
+        text = t.map { "Gefunden: \($0.quelle)" }
+            ?? "Keine ETC-Berichtsvorlage gefunden. Ohne sie gibt es kein ETC-Protokoll, und der Verteiler-Prüfung fehlt die ETC-Messwerttabelle."
     }
 }

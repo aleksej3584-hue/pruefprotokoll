@@ -346,7 +346,7 @@ struct PlanSettingsSection: View {
     var body: some View {
         Section("Erkennung: lokales KI-Modell (kostenlos)") {
             TextField("Ollama-Modell", text: $ollamaModel, prompt: Text(PlanOllama.model))
-            Text("Einmalig einrichten: Ollama installieren (ollama.com oder „brew install ollama“), starten, dann im Terminal „ollama pull qwen3-vl:8b“ (ca. 6 GB). Danach läuft alles ohne Internet und ohne Kosten.")
+            Text("Einmalig einrichten: „brew install ollama“, dann im Terminal „ollama pull qwen3-vl:8b“ (ca. 6 GB). Die App startet Ollama nur beim Erkennen und beendet es mit der App; kein Autostart nötig. Ohne Internet und ohne Kosten.")
                 .font(.system(size: 11)).foregroundStyle(.secondary)
         }
         Section("Erkennung: Claude (optional, kostenpflichtig)") {
