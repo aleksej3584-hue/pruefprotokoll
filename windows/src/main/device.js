@@ -261,7 +261,6 @@ function etcTransferDirs() {
   for (const env of ['ProgramFiles(x86)', 'ProgramFiles', 'ProgramData', 'PUBLIC']) if (process.env[env]) c.push(path.join(process.env[env], rel));
   c.push(path.join(process.env.PUBLIC || 'C:\\Users\\Public', 'Documents', rel));
   c.push(path.join(docsDir(), rel));
-  c.push(path.join(os.homedir(), 'Desktop', 'ETC', 'ETC Windows ', rel));
   for (const r of require('./etc').roots()) c.push(path.join(r, 'Transfer', 'Profitest_M'));
   const own = S('dev.etcTransfer'); if (own) c.unshift(own);
   return [...new Set(c)].filter((d) => fs.existsSync(d));

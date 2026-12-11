@@ -15,7 +15,6 @@ function roots() {
   const own = S('etc.programm'); if (own) c.push(own);
   const tr = S('dev.etcTransfer'); if (tr) c.push(path.resolve(tr, '..', '..'));
   for (const env of ['ProgramFiles(x86)', 'ProgramFiles', 'ProgramW6432', 'ProgramData']) if (process.env[env]) c.push(path.join(process.env[env], ETC_NAME));
-  c.push(path.join(os.homedir(), 'Desktop', 'ETC', 'ETC Windows ', ETC_NAME));
   return [...new Set(c)].filter((d) => { try { return fs.statSync(d).isDirectory(); } catch (e) { return false; } });
 }
 
