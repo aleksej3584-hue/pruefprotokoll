@@ -20,7 +20,7 @@ enum ETCLayout {
 
     // MARK: Fundorte
 
-    /// Mögliche Ordner „Electric Testing Center“, eigene Einstellung zuerst
+    /// Mögliche Ordner „Electric Testing Center“: eigene Einstellung, sonst aus dem Transfer-Ordner abgeleitet
     static func roots() -> [URL] {
         let d = UserDefaults.standard
         var c: [String] = []
@@ -28,7 +28,6 @@ enum ETCLayout {
         if let tr = d.string(forKey: "etc.transfer"), !tr.isEmpty {
             c.append(((tr as NSString).expandingTildeInPath as NSString).appendingPathComponent("../.."))
         }
-        c.append(NSHomeDirectory() + "/Desktop/ETC/ETC Windows /Gossen-Metrawatt/" + programName)
         var seen = Set<String>(), out: [URL] = []
         for p in c {
             let u = URL(fileURLWithPath: (p as NSString).expandingTildeInPath, isDirectory: true).standardizedFileURL
