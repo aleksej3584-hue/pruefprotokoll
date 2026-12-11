@@ -27,7 +27,8 @@ jobs:
           cache-dependency-path: windows/package-lock.json
       - run: npm ci
       # Auf Windows kann das Programmsymbol direkt in die .exe geschrieben werden
-      - run: npx electron-builder --win portable nsis --x64 --publish never -c.win.signAndEditExecutable=true
+      - run: npx electron-builder --win portable nsis --x64 --publish never --config.win.signAndEditExecutable=true
+        shell: bash
       - uses: actions/upload-artifact@v6
         with:
           name: Pruefprotokoll-Windows
