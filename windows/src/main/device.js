@@ -165,7 +165,7 @@ class DeviceLink {
     this.buf = Buffer.alloc(0);
   }
 
-  /// Kennung lesen wie ETC (GetIdentFromDevice)
+  /// Kennung lesen: feste Folge von Abfragen, Fehler einzelner Abfragen werden übergangen
   async readIdent() {
     await this.wake();
     const i = {};
@@ -319,7 +319,7 @@ async function downloadSequences(port, log) {
   });
 }
 
-// Regeln aus ETC (Bestellnummern, Firmware)
+// Regeln nach Bestellnummer und Firmware
 const version = (s) => String(s).split('.').map((x) => parseInt(x, 10) || 0).concat([0, 0, 0]);
 function less(a, b) { const x = version(a), y = version(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i]; return false; }
 const mtech = ['M520O', 'M520M', 'M520O-Y'], mxtraOld = ['M520N', 'M520P', 'M520P-Y'];
