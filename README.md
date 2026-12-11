@@ -1,6 +1,6 @@
 # Prüfprotokoll
 
-**Prüfprotokolle für elektrische Anlagen nach DIN VDE 0100-600 – nativ auf dem Mac.**
+**Prüfprotokolle für elektrische Anlagen nach DIN VDE 0100-600 – nativ auf dem Mac, und jetzt auch für Windows.**
 Mit Datenaustausch per USB zum Installationstester PROFITEST M.
 
 ![Startseite](docs/screenshots/startseite.png)
@@ -108,7 +108,12 @@ Elektrofachkraft und keine eigene Bewertung der Messergebnisse. Nutzung auf eige
 Fehlerberichte, Ideen und Pull Requests sind willkommen – siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 Besonders hilfreich: Tests mit anderen PROFITEST-Modellen und Firmware-Ständen.
 
-Eine Windows-Version ist in Arbeit.
+## Windows-Version
+
+Im Ordner [`windows/`](windows/) liegt die Windows-Version (Electron) mit denselben Funktionen, denselben PDFs und
+demselben Datenformat wie am Mac: `daten.json` und der Ordner `Bilder` lassen sich einfach zwischen Mac und Windows
+kopieren. Die fertige .exe gibt es unter [Releases](https://github.com/aleksej3584-hue/pruefprotokoll/releases) oder
+unter **Actions › Windows-Build** als Artifact. Bauen, Datenpfade und Geräteanschluss: [windows/README.md](windows/README.md).
 
 ## Lizenz
 
@@ -124,7 +129,8 @@ board › RCD › circuit), takes measurements by hand or via USB from a **PROFI
 them and produces a PDF test report. The manufacturer's own software for these testers is Windows-only, and there
 is practically nothing comparable for the Mac.
 
-Build with `./build.sh` (Command Line Tools only, macOS 14+). The user interface is German.
+Build with `./build.sh` (Command Line Tools only, macOS 14+). A Windows version (Electron) with the same features
+and data format lives in `windows/`. The user interface is German.
 
 This is an **unofficial** project, not affiliated with or endorsed by Gossen Metrawatt GmbH. Trademarks belong to
 their owners. It does not replace a proper inspection by a qualified electrician. Licensed under GPL-3.0.
